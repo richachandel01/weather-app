@@ -128,7 +128,7 @@ weather-app/
 
 | Problem | Fix |
 |---|---|
-| "Invalid API key" | Make sure you replaced `YOUR_API_KEY_HERE` in `app.js` |
+| "Invalid API key" |
 | API key not working | New keys take ~10 min to activate |
 | CORS error | Open via Live Server, not by double-clicking the HTML file |
 | City not found | Try with country, e.g. `London, UK` |
