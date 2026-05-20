@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aether — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">⬡ AETHER</div>
+      <div class="tagline">Live Weather Intelligence</div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-wrap">
+        <input type="text" id="cityInput" placeholder="Search any city…" autocomplete="off" />
+        <button id="searchBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+      <div id="errorMsg" class="error-msg hidden"></div>
+    </section>
+
+    <main id="weatherDisplay" class="weather-display hidden">
+
+      <div class="card card--main">
+        <div class="card-top">
+          <div class="location-block">
+            <h1 id="cityName">—</h1>
+            <p id="countryName">—</p>
+          </div>
+          <div class="date-block">
+            <span id="currentDate">—</span>
+            <span id="currentTime">—</span>
+          </div>
+        </div>
+        <div class="card-center">
+          <div class="temp-mega">
+            <span id="tempValue">—</span>
+            <div class="unit-toggle">
+              <button class="unit-btn active" id="celsiusBtn">°C</button>
+              <span>/</span>
+              <button class="unit-btn" id="fahrenheitBtn">°F</button>
+            </div>
+          </div>
+          <div class="weather-icon-wrap">
+            <img id="weatherIcon" src="" alt="weather" />
+            <p id="weatherDesc">—</p>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="feels">Feels like <strong id="feelsLike">—</strong></div>
+          <div class="high-low">
+            <span>↑ <strong id="tempMax">—</strong></span>
+            <span>↓ <strong id="tempMin">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="humidity">—</div>
+          <div class="stat-bar"><div class="stat-fill" id="humidityBar"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌬️</div>
+          <div class="stat-label">Wind Speed</div>
+          <div class="stat-value" id="windSpeed">—</div>
+          <div class="stat-bar"><div class="stat-fill" id="windBar"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value" id="visibility">—</div>
+          <div class="stat-bar"><div class="stat-fill" id="visibilityBar"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔵</div>
+          <div class="stat-label">Pressure</div>
+          <div class="stat-value" id="pressure">—</div>
+          <div class="stat-bar"><div class="stat-fill" id="pressureBar"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌅</div>
+          <div class="stat-label">Sunrise</div>
+          <div class="stat-value" id="sunrise">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌇</div>
+          <div class="stat-label">Sunset</div>
+          <div class="stat-value" id="sunset">—</div>
+        </div>
+      </div>
+
+      <div class="forecast-section">
+        <h3 class="section-title">5-DAY FORECAST</h3>
+        <div id="forecastCards" class="forecast-cards"></div>
+      </div>
+
+    </main>
+
+    <div id="loader" class="loader hidden">
+      <div class="loader-ring"></div>
+      <p>Reading the sky…</p>
+    </div>
+
+    <div class="landing-hint" id="landingHint">
+      <div class="hint-globe">🌍</div>
+      <p>Enter a city name to get live weather data</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
